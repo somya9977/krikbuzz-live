@@ -29,9 +29,20 @@ class SimulatorJob {
     const startedAt = Date.now();
     try {
       await this.engine.bowl();
-    } catch (err) {
+   } catch (err) {
       // A failed ball must never kill the loop. We just try again on the next tick.
       logger.error(`[simulator] ball failed for "${this.engine.matchId}":`, err.message);
+
+      // Duplicate seq: koi aur server isi DB mein ball likh gaya. Apni state DB se
+      // dobara load karo, taaki agli ball sahi seq se bane.
+      if (err && (err.code === 11000 || /E11000/.test(err.message))) {
+        try {
+          await this.engine.mutex.run(() => this.engine.init());
+          logger.warn(`[simulator] "${this.engine.matchId}" resynced from DB at seq ${this.engine.lastSeq}`);
+        } catch (resyncErr) {
+          logger.error('[simulator] resync failed:', resyncErr.message);
+        }
+      }
     }
     if (!this.running) return;
     const wait = Math.max(0, this.intervalMs - (Date.now() - startedAt));
