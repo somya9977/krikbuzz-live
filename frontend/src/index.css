@@ -1,0 +1,86 @@
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #0d151e;
+  --color-surface: #1d2935;
+  --color-surface-2: #243342;
+  --color-border: #344452;
+  --color-muted: #94a3b3;
+  --color-accent: #0dc580;
+  --color-danger: #ef5350;
+  --color-warn: #ffb74d;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0d151e;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dashboard surfaces */
+.dashboard-sidebar {
+  background: #17232f;
+  border-color: #2d3b48;
+}
+
+.dashboard-header {
+  background: #1b2632;
+  border-color: #344452;
+}
+
+.dashboard-card {
+  background: #1d2935;
+  border: 1px solid #344452;
+  border-radius: 12px;
+}
+
+.dashboard-card-secondary {
+  background: #243342;
+}
+
+/* Active navigation */
+.nav-active {
+  color: #0dc580;
+  background: rgba(13, 197, 128, 0.12);
+  border-left: 3px solid #0dc580;
+}
+
+/* Buttons */
+.btn-primary {
+  background: #0dc580;
+  color: #06251b;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.btn-primary:hover {
+  background: #10d891;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #344452;
+  border-radius: 10px;
+}
